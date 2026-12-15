@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write Story — The Indian Crease</title>
+  <link rel="icon" type="image/svg+xml" href="./images/logo-crest.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container py-4">
+    <!-- Modern Studio Header Banner -->
+    <div class="desk-banner p-4 d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 shadow-sm">
+      <div>
+        <span class="badge text-bg-primary mb-2">Press Box Studio</span>
+        <h1 id="editor-page-heading" class="h3 fw-bold mb-1">Compose Cricket Dispatch</h1>
+        <p class="hero-sub mb-0 small">Write matchday analysis, preview it live, and save as draft or publish.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="button" id="save-draft-btn" class="btn btn-outline-primary rounded-pill px-4">
+          <i class="bi bi-save me-1"></i> Save Draft
+        </button>
+        <button type="button" id="publish-btn" class="btn btn-primary rounded-pill px-4 fw-semibold">
+          <i class="bi bi-send-check me-1"></i> Publish Story
+        </button>
+      </div>
+    </div>
+
+    <div id="editor-error-box" class="alert alert-danger d-none mb-4"></div>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-7">
+        <div class="card editor-card">
+          <div class="card-body p-4">
+            <div class="mb-3">
+              <label for="title-input" class="form-label fw-semibold">Headline</label>
+              <input type="text" id="title-input" class="form-control form-control-lg fw-semibold" maxlength="180" placeholder="Enter your cricket headline">
+            </div>
+
+            <div class="mb-3">
+              <label for="subtitle-input" class="form-label fw-semibold">Subtitle</label>
+              <input type="text" id="subtitle-input" class="form-control" maxlength="240" placeholder="Short deck beneath the headline">
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="category-select" class="form-label fw-semibold">Category</label>
+                <select id="category-select" class="form-select"></select>
+              </div>
+              <div class="col-md-6">
+                <label for="tags-input" class="form-label fw-semibold">Tags</label>
+                <input type="text" id="tags-input" class="form-control" placeholder="Test Cricket, IPL, Wankhede">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="excerpt-input" class="form-label fw-semibold">Excerpt <span class="text-body-secondary fw-normal">(optional)</span></label>
+              <textarea id="excerpt-input" class="form-control" rows="2" maxlength="420" placeholder="Short summary shown on cards"></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Cover Artwork</label>
+              <div id="preset-covers-grid" class="row g-2 mb-2"></div>
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <input type="text" id="cover-url-input" class="form-control form-control-sm" placeholder="Or paste image URL">
+                </div>
+                <div class="col-md-6">
+                  <input type="file" id="cover-file-input" class="form-control form-control-sm" accept="image/*">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <label for="content-input" class="form-label fw-semibold mb-0">Article Body</label>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Formatting helpers">
+                  <button type="button" class="btn btn-outline-secondary js-fmt" data-ins="## Heading&#10;&#10;">H2</button>
+                  <button type="button" class="btn btn-outline-secondary js-fmt" data-ins="> Quote text&#10;&#10;">Quote</button>
+                  <button type="button" class="btn btn-outline-secondary js-fmt" data-ins="**bold**"><strong>B</strong></button>
+                  <button type="button" class="btn btn-outline-secondary js-fmt" data-ins="*italic*"><em>I</em></button>
+                </div>
+              </div>
+              <textarea id="content-input" class="form-control" rows="12" placeholder="Write your cricket blog here..."></textarea>
+            </div>
+
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="featured-checkbox">
+              <label class="form-check-label fw-semibold" for="featured-checkbox">Feature on homepage</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card preview-card">
+          <div class="card-header bg-transparent d-flex justify-content-between align-items-center py-3">
+            <span class="fw-bold"><i class="bi bi-eye me-1 text-primary"></i> Live Preview</span>
+            <small id="preview-stats" class="badge text-bg-secondary">0 words &bull; 1 min</small>
+          </div>
+          <div class="card-body p-4" style="max-height:76vh;overflow-y:auto;">
+            <img id="preview-cover" src="./images/cover-leather-willow.jpg" alt="Cover preview" class="preview-cover-img mb-3">
+            <h3 id="preview-title" class="h4 fw-bold mb-2">Your Cricket Headline Appears Here</h3>
+            <p id="preview-subtitle" class="text-body-secondary small mb-3"></p>
+            <hr>
+            <div id="preview-prose" class="article-prose" style="font-size:0.96rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Author Desk — The Indian Crease</title>
+  <link rel="icon" type="image/svg+xml" href="./images/logo-crest.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container py-4">
+    <div class="desk-banner p-4 d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 shadow-sm">
+      <div>
+        <span class="badge text-bg-primary mb-2">Contributor Workspace</span>
+        <h1 id="desk-welcome-title" class="h3 fw-bold mb-1">Author Desk</h1>
+        <p class="hero-sub mb-0 small">Manage your published stories and drafts.</p>
+      </div>
+      <a href="./editor.html" class="btn btn-primary fw-semibold rounded-pill px-4">
+        <i class="bi bi-plus-lg me-1"></i> Write New Dispatch
+      </a>
+    </div>
+
+    <div id="desk-stats" class="row g-3 mb-4"></div>
+
+    <div class="btn-group mb-4" role="group" aria-label="Filter stories">
+      <button type="button" class="btn btn-primary js-desk-filter" data-status="">All Stories</button>
+      <button type="button" class="btn btn-outline-primary js-desk-filter" data-status="published">Published</button>
+      <button type="button" class="btn btn-outline-primary js-desk-filter" data-status="draft">Drafts</button>
+    </div>
+
+    <div id="desk-articles-list"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

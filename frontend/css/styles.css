@@ -1,0 +1,398 @@
+/* Clean, modern CSS complementing Bootstrap 5 (~165 lines) */
+:root {
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+  font-family: var(--font-display);
+}
+
+/* Navbar & Progress Bar */
+.navbar {
+  backdrop-filter: blur(12px);
+}
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #fb923c);
+  z-index: 1080;
+}
+
+/* Modern Light Widescreen Hero Card */
+.hero-card {
+  border: 1px solid rgba(59, 130, 246, 0.16);
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e0f2fe 0%, #eef2ff 55%, #ffedd5 100%);
+  color: #0f172a;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+.hero-card .hero-img {
+  height: 100%;
+  min-height: 320px;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.hero-card a.hero-title {
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.hero-card a.hero-title:hover {
+  color: #2563eb;
+}
+
+.hero-sub {
+  color: #475569;
+}
+
+/* Modern Blog Cards & Hover Effects */
+.blog-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 3px solid #60a5fa;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  border-top-color: #fb923c;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.09) !important;
+}
+
+.blog-card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.blog-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 18, 34, 0.55) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.cover-img {
+  height: 215px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.blog-card:hover .cover-img {
+  transform: scale(1.06);
+}
+
+.card-cat-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 0.35rem 0.78rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.card-read-pill {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  z-index: 2;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(6px);
+}
+
+.blog-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.32;
+  transition: color 0.18s ease;
+}
+
+.blog-card:hover .blog-card-title {
+  color: #1d4ed8 !important;
+}
+
+.blog-card-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.55;
+}
+
+.blog-card .card-footer {
+  border-top: 1px dashed rgba(15, 23, 42, 0.1);
+}
+
+.article-cover {
+  max-height: 460px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* Article Reader Page */
+.article-reader-shell {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  padding: 2rem 2.25rem;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+
+.article-hero-frame {
+  padding: 8px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+.article-prose {
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: #1e293b;
+}
+
+.article-prose h3,
+.article-prose h4 {
+  color: #0f172a;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-prose > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 3.4rem;
+  line-height: 0.85;
+  padding-right: 0.6rem;
+  padding-top: 0.14rem;
+  font-weight: 800;
+  color: #ea580c;
+}
+
+.article-prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1.15rem 1.4rem;
+  border-left: 4px solid #ea580c;
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.07), rgba(234, 88, 12, 0.06));
+  border-radius: 0 14px 14px 0;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.article-tag {
+  background: rgba(29, 78, 216, 0.09);
+  color: #1d4ed8;
+  border: 1px solid rgba(29, 78, 216, 0.2);
+  padding: 0.35rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.comment-card {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.thumb-img {
+  width: 112px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* Author Desk Banner & Stat Tiles */
+.desk-banner {
+  background: linear-gradient(135deg, #e0f2fe 0%, #eef2ff 58%, #ffedd5 100%);
+  color: #0f172a;
+  border: 1px solid rgba(59, 130, 246, 0.16);
+  border-radius: 20px;
+}
+
+.stat-tile {
+  border-radius: 16px;
+  border-top: 4px solid #3b82f6;
+}
+
+.stat-tile.stat-green { border-top-color: #22c55e; }
+.stat-tile.stat-orange { border-top-color: #fb923c; }
+.stat-tile.stat-blue { border-top-color: #3b82f6; }
+.stat-tile.stat-red { border-top-color: #f43f5e; }
+
+/* Auth Split Card */
+.auth-card {
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.auth-side {
+  background: linear-gradient(150deg, #e0f2fe 0%, #eef2ff 58%, #ffedd5 100%);
+  color: #0f172a;
+}
+
+/* Preset Covers & Editor Studio */
+.editor-card,
+.preview-card {
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+.preview-card {
+  position: sticky;
+  top: 76px;
+}
+
+.preview-cover-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.preset-cover-option {
+  cursor: pointer;
+  border: 2px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.preset-cover-option:hover {
+  transform: translateY(-2px);
+}
+
+.preset-cover-option.selected {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18);
+}
+
+.preset-cover-option img {
+  height: 68px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark Mode Refinements (on top of Bootstrap data-bs-theme="dark") */
+[data-bs-theme='dark'] body {
+  background-color: #111827;
+}
+
+[data-bs-theme='dark'] .hero-card,
+[data-bs-theme='dark'] .desk-banner,
+[data-bs-theme='dark'] .auth-side {
+  background: linear-gradient(135deg, #1e293b 0%, #1e3a5f 60%, #334155 100%);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-bs-theme='dark'] .hero-card a.hero-title {
+  color: #f8fafc;
+}
+
+[data-bs-theme='dark'] .hero-card a.hero-title:hover {
+  color: #93c5fd;
+}
+
+[data-bs-theme='dark'] .hero-sub {
+  color: #cbd5e1;
+}
+
+[data-bs-theme='dark'] .blog-card {
+  background-color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+[data-bs-theme='dark'] .blog-card:hover .blog-card-title {
+  color: #60a5fa !important;
+}
+
+[data-bs-theme='dark'] .blog-card .card-footer {
+  border-top-color: rgba(148, 163, 184, 0.16);
+}
+
+[data-bs-theme='dark'] .article-reader-shell,
+[data-bs-theme='dark'] .comment-card,
+[data-bs-theme='dark'] .editor-card,
+[data-bs-theme='dark'] .preview-card {
+  background-color: #111b2e;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+[data-bs-theme='dark'] .article-hero-frame {
+  background-color: #0b1322;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+[data-bs-theme='dark'] .article-prose {
+  color: #cbd5e1;
+}
+
+[data-bs-theme='dark'] .article-prose h3,
+[data-bs-theme='dark'] .article-prose h4,
+[data-bs-theme='dark'] .article-prose blockquote {
+  color: #f8fafc;
+}
+
+[data-bs-theme='dark'] .article-prose blockquote {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.16), rgba(249, 115, 22, 0.12));
+}
+
+[data-bs-theme='dark'] .article-tag {
+  background: rgba(96, 165, 250, 0.14);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.28);
+}

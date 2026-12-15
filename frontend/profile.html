@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Security — The Indian Crease</title>
+  <link rel="icon" type="image/svg+xml" href="./images/logo-crest.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="./css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container py-4">
+    <div class="row justify-content-center g-4">
+      <div class="col-lg-8">
+        <!-- Profile Card -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body p-4">
+            <div id="profile-badge-summary" class="mb-4 pb-3 border-bottom"></div>
+
+            <form id="profile-form">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="profile-first-name" class="form-label fw-semibold">First Name</label>
+                  <input type="text" id="profile-first-name" class="form-control">
+                </div>
+                <div class="col-md-6">
+                  <label for="profile-last-name" class="form-label fw-semibold">Last Name</label>
+                  <input type="text" id="profile-last-name" class="form-control">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="profile-email" class="form-label fw-semibold">Email Address</label>
+                <input type="email" id="profile-email" class="form-control" required>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="profile-byline" class="form-label fw-semibold">Byline Title</label>
+                  <input type="text" id="profile-byline" class="form-control" placeholder="Cricket Writer">
+                </div>
+                <div class="col-md-6">
+                  <label for="profile-team" class="form-label fw-semibold">Favorite Cricket Team</label>
+                  <input type="text" id="profile-team" class="form-control" placeholder="India">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="profile-bio" class="form-label fw-semibold">Author Bio</label>
+                <textarea id="profile-bio" class="form-control" rows="3" maxlength="400"></textarea>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold d-block">Badge Color</label>
+                <input type="hidden" id="profile-avatar-color" value="#0d6efd">
+                <div id="avatar-color-choices" class="d-flex gap-2"></div>
+              </div>
+
+              <button type="submit" id="profile-save-btn" class="btn btn-primary">Save Profile</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Change Password Card -->
+        <div class="card shadow-sm">
+          <div class="card-header fw-bold">Change Password</div>
+          <div class="card-body p-4">
+            <div id="password-error" class="alert alert-danger d-none small"></div>
+            <form id="change-password-form">
+              <div class="mb-3">
+                <label for="current-password" class="form-label fw-semibold">Current Password</label>
+                <div class="input-group">
+                  <input type="password" id="current-password" class="form-control" autocomplete="current-password" required>
+                  <button class="btn btn-outline-secondary js-toggle-pw" type="button" data-target="current-password" aria-label="Show password">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="new-password" class="form-label fw-semibold">New Password</label>
+                  <div class="input-group">
+                    <input type="password" id="new-password" class="form-control" autocomplete="new-password" minlength="8" required>
+                    <button class="btn btn-outline-secondary js-toggle-pw" type="button" data-target="new-password" aria-label="Show password">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label for="new-password-confirm" class="form-label fw-semibold">Confirm New Password</label>
+                  <div class="input-group">
+                    <input type="password" id="new-password-confirm" class="form-control" autocomplete="new-password" minlength="8" required>
+                    <button class="btn btn-outline-secondary js-toggle-pw" type="button" data-target="new-password-confirm" aria-label="Show password">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" id="password-save-btn" class="btn btn-outline-primary">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
