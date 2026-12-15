@@ -61,30 +61,10 @@ python -m http.server 5500 --bind 127.0.0.1
 ```
 Open **`http://127.0.0.1:5500/index.html`** (or `http://localhost:5500/index.html`) in your browser.
 
-### Pre-seeded Author Account
-- **Author:** Yash Joshi
-- **Username:** `yash_joshi` *(or `yash.joshi@indiancrease.in`)*
-- **Password:** `Cricket2026!`
-
 ## Running Backend Tests
 ```powershell
 cd backend
 .\.venv\Scripts\python.exe manage.py test -v 2
 ```
 
-## Key REST Endpoints
-
-- `POST /api/auth/register/` — Register account & receive Django auth token
-- `POST /api/auth/login/` — Login by username or email & receive Django auth token
-- `POST /api/auth/logout/` — Revoke current Django auth token
-- `GET, PATCH /api/auth/me/` — Retrieve or update authenticated profile
-- `POST /api/auth/change-password/` — Update password for authenticated user & rotate token
-- `GET /api/categories/` — List cricket magazine sections
-- `GET, POST /api/articles/` — List published stories / create article
-- `GET /api/articles/my/` — Authenticated author's drafts & published stories
-- `GET /api/articles/bookmarks/` — Authenticated user's bookmarked articles
-- `GET, PATCH, DELETE /api/articles/<slug>/` — Read, edit, or delete article
-- `POST /api/articles/<slug>/publish/` & `unpublish/` — Workflow status transitions
-- `POST /api/articles/<slug>/like/` & `bookmark/` — Toggle likes and bookmarks
-- `GET, POST /api/articles/<slug>/comments/` — Read & post comments
-- `DELETE /api/articles/<slug>/comments/<id>/` — Delete comment
+#
